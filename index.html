@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>My Expense Tracker</h1>
+    <p>Track your daily spending easily!</p>
+
+    <div class="container">
+        <h2>Add a New Expense</h2>
+
+        <form id="expense-form">
+            <input
+                type="text"
+                id="expense-name"
+                placeholder="Expense name (e.g. Lunch)"
+                required
+            >
+
+            <input
+                type="number"
+                id="expense-amount"
+                placeholder="Amount (₹)"
+                min="0.01"
+                step="0.01"
+                required
+            >
+            <select id="expense-category" required>
+    <option value="">Choose a category</option>
+    <option value="Food">Food</option>
+    <option value="Travel">Travel</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Education">Education</option>
+    <option value="Other">Other</option>
+</select>
+
+            <input
+                type="date"
+                id="expense-date"
+                required
+            >
+
+            <button type="submit">Add Expense</button>
+        </form>
+
+        <h2>My Expenses</h2>
+
+        <h3>Total Spent: ₹<span id="total">0.00</span></h3>
+        <h3>Monthly Spending</h3>
+        <p id="monthly-total">This month: ₹0.00</p>
+        <h3>Spending by Category</h3>
+        <canvas id="expense-chart"></canvas>
+        <ul id="category-summary"></ul>
+        <ul id="expense-list"></ul>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
